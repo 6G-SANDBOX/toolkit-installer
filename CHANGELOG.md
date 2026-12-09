@@ -1,4 +1,24 @@
 # Changelog
+## [v1.6.0] - 2026-12-09
+
+### Added
+
+- Automatic creation of the MinIO `trial-networks` S3 bucket during installation (new `utils/s3.py`, `boto3` dependency).
+- MinIO endpoint scheme derived from `ONEAPP_MINIO_TLS_ENABLED` (defaults to https when the attribute is absent).
+- New `.env` keys: `TOOLKIT_SERVICE_MINIO_TLS_ENABLED`, `TOOLKIT_SERVICE_MINIO_ROOT_USER`, `TOOLKIT_SERVICE_MINIO_ROOT_PASSWORD`.
+
+### Changed
+
+- Technitium DNS and route-manager-api are skipped instead of being fetched from the UMA marketplace.
+- OpenNebula 7.0 compatibility: handle `custom_attrs` -> `user_inputs` and `vm_template` -> `template_id` renames, with a `user_inputs_values` fallback.
+
+### Fixed
+
+- Existing-service flow no longer runs failing chown calls or a spurious `onemarketapp_add`.
+- TNLCM create request sends `validate=True` and `deployment_site_token`.
+- Stale group admin entries and single-user pools no longer crash the installer.
+- Duplicate `ask_select` and undefined `questionary` reference that broke ruff lint.
+
 ## [v1.5.1] - 2026-05-08
 
 ### Fixed

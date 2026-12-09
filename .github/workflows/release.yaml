@@ -53,7 +53,7 @@ jobs:
         id: get_changelog
         run: |
           sed -n "/## \[v$NEW_VERSION\]/, /^## \[/p" CHANGELOG.md | sed '$d' > release_notes.md
-          echo "[v$NEW_VERSION]: https://github.com/6G-SANDBOX/TNLCM/compare/v$LATEST_RELEASE...v$NEW_VERSION" >> release_notes.md
+          echo "[v$NEW_VERSION]: https://github.com/6G-SANDBOX/toolkit-installer/compare/v$LATEST_RELEASE...v$NEW_VERSION" >> release_notes.md
 
 
       - name: Create GitHub release
