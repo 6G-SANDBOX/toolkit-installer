@@ -92,8 +92,8 @@ try:
 
     # dotenv variables
     sandbox_documentation_url = get_dotenv_var(key="SANDBOX_DOCUMENTATION_URL")
-    marketplace_monitoring_interval = get_dotenv_var(
-        key="MARKETPLACE_MONITORING_INTERVAL"
+    marketplace_monitoring_interval = int(
+        get_dotenv_var(key="MARKETPLACE_MONITORING_INTERVAL")
     )
     opennebula_public_marketplace_name = get_dotenv_var(
         key="OPENNEBULA_PUBLIC_MARKETPLACE_NAME"
